@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columbia Ramble · Pat Boyle</title>
+<meta name="description" content="Columbia Ramble: a 620-mile bikepacking route along the Columbia River through Eastern Washington, from the Canadian border to The Dalles. Route guide, maps, GPX and photos.">
+<meta property="og:image" content="https://patboyle144.github.io/columbia-ramble/images/img_0417.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4; --surface: #ffffff; --text: #22201c; --muted: #6f695f; --line: #e6e1d8; --accent: #b5532c;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --surface: #211f1c; --text: #ece8e1; --muted: #a39c90; --line: #34312c; --accent: #e48a62; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  a { color: var(--accent); }
+  img { display: block; max-width: 100%; }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: baseline; gap: 14px; padding-top: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .brand { font: 600 24px/1.2 var(--serif); color: var(--text); text-decoration: none; }
+  header nav { margin-left: auto; display: flex; gap: 18px; font-size: 15px; font-weight: 500; }
+  header nav a { text-decoration: none; }
+  .hero { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 12px; margin: 32px 0 28px; background: var(--line); }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
+  h1 { font: 600 clamp(32px, 6vw, 48px)/1.1 var(--serif); margin: 0 0 14px; }
+  .summary { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 680px; }
+  .body { max-width: 700px; }
+  .body p { margin: 0 0 1.1em; }
+  .body a { word-break: break-word; }
+  .body h2, .notes h2 { font: 600 30px/1.2 var(--serif); margin: 52px 0 14px; }
+  .body h3 { font: 600 22px/1.25 var(--serif); margin: 36px 0 10px; }
+  .callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 20px; margin: 0 0 28px; font-size: 16px; line-height: 1.55; }
+  .callout p { margin: 0 !important; }
+  .map { position: relative; aspect-ratio: 4 / 3; margin: 8px 0 24px; border-radius: 10px; overflow: hidden; background: var(--line); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 24px 0 8px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--line); }
+  .notes { max-width: 700px; }
+  .note { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+  .note h3 { font: 600 21px/1.25 var(--serif); margin: 0 0 2px; }
+  .note p { margin: 0 0 1em; }
+  footer { color: var(--muted); font-size: 14px; padding-top: 28px; padding-bottom: 48px; border-top: 1px solid var(--line); margin-top: 64px; }
+  @media (max-width: 600px) { header, main, footer { padding-left: 16px; padding-right: 16px; } .hero { aspect-ratio: 3 / 2; margin-top: 20px; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } }
+  /* lightbox */
+.lightbox { position: fixed; inset: 0; background: rgba(10,10,10,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; }
+.lightbox p { color: #ddd; font-size: 15px; margin: 14px 0 0; text-align: center; max-width: 720px; min-height: 1.4em; }
+.lightbox button { position: absolute; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; padding: 12px 18px; opacity: .8; }
+.lightbox button:hover { opacity: 1; }
+.lightbox .close { top: 8px; right: 8px; }
+.lightbox .prev { left: 4px; top: 50%; transform: translateY(-50%); }
+.lightbox .next { right: 4px; top: 50%; transform: translateY(-50%); }
+
+
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Pat Boyle</a>
+  <nav><a href="/blog/">Travel blog</a><a href="/bajadivide/">Baja Divide</a></nav>
+</header>
+<main>
+<img class="hero" src="images/img_0417.jpg" alt="The Columbia River winding through sagebrush hills in Eastern Washington">
+<p class="meta">Bikepacking route I designed · 2022</p>
+<h1>Columbia Ramble</h1>
+<p class="summary">620 miles along the Columbia River through Eastern Washington, from the Canadian border to The Dalles.</p>
+<div class="body">
+<div class="callout">
+  <p><strong>Also on Bikepacking Roots.</strong> In July 2024 <a href="https://bikepackingroots.org/">Bikepacking Roots</a> added the Columbia Ramble to their community routes, with a Ride With GPS map, logistics, surface details and a land acknowledgement. <a href="https://bikepackingroots.org/project/columbia-ramble-bikepacking-route/">See the route on Bikepacking Roots →</a></p>
+</div>
+
+<p>From the Canadian border to The Dalles, follow the path of the Columbia through Washington State over terrain ranging from the pine and fir forests along Lake Roosevelt to sagebrush steppe, coulees, farmland, and cliffy sections of the eastern Columbia gorge.</p>
+
+<p>The goal of the route is to reveal the natural and human history of the Columbia River. It passes several dams, including the Grand Coulee which creates the giant Lake Roosevelt that the route follows for the first 80 miles. Due to access challenges on private land, the route can’t follow the river precisely, so it explores paths through nearby features and terrain. While doing this ride, you can experience some excellent taco establishments most days south of Grand Coulee.</p>
+
+<div class="map"><iframe src="https://www.google.com/maps/d/u/0/embed?mid=1AHi8M4X1Yn_wdP5Ps3oyr7XF8M2H3CU&amp;ehbc=2E312F" title="Columbia Ramble route map" loading="lazy"></iframe></div>
+
+<p>Highlights include Lake Roosevelt camping and forests, the Colville Reservation, sagebrush steppe and cliffs of the Big Bend wildlife areas between Grand Coulee and Chief Joseph dam. Later on you pass through coulees (canyons) scoured by the Missoula Floods such as the Douglas Creek and Ancient Lakes areas. You will also see agricultural areas and irrigation ditches near Quincy and the Tri Cities that are fed by water from Moses Lake and Grand Coulee. This is followed by the Hanford Reach which is the only remaining free flowing 50 mile section of the entire river, wind farms along the eastern gorge, the farmland of Horse Heaven hills, the beautiful Klickitat rail trail and native fishing platforms which are still seen in action today on the Klickitat river and at The Dalles.</p>
+
+<p>The route attempts to stick to dirt roads where possible. Think of the route as a series of dirt road areas (Colville, Big Bend wildlife refuge, Ancient Lakes, Douglas Creek, etc) connected by calm roads, some of which are paved. The few connections on busier roads (north of Quincy and just south of the Hanford Reach) are short. Overall, the route is about 50/50 paved and gravel. Some effort will be made in the future to remove more pavement.</p>
+
+<h2 id="maps-and-downloads">Maps and downloads</h2>
+
+<ul>
+  <li><a href="https://bikepackingroots.org/project/columbia-ramble-bikepacking-route/">Bikepacking Roots route page</a>, with their Ride With GPS map</li>
+  <li><a href="https://caltopo.com/m/N8V0B">Caltopo map</a></li>
+  <li><a href="https://ridewithgps.com/routes/39952258">Ride With GPS map</a></li>
+  <li><a href="https://drive.google.com/drive/folders/16S0YcBK4ddrhOtOcawqI8PKd-3VtJLLf?usp=sharing">Google Drive folder</a> with the GPX file and route description</li>
+</ul>
+
+<div class="gallery">
+<figure><a href="images/img_1577.jpg" class="lb" data-caption=""><img src="images/img_1577.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0613.jpg" class="lb" data-caption=""><img src="images/img_0613.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0373.jpg" class="lb" data-caption=""><img src="images/img_0373.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0600.jpg" class="lb" data-caption=""><img src="images/img_0600.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0638.jpg" class="lb" data-caption=""><img src="images/img_0638.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1535.jpg" class="lb" data-caption=""><img src="images/img_1535.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1532.jpg" class="lb" data-caption=""><img src="images/img_1532.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1478.jpg" class="lb" data-caption=""><img src="images/img_1478.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1359.jpg" class="lb" data-caption=""><img src="images/img_1359.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1405.jpg" class="lb" data-caption=""><img src="images/img_1405.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1296.jpg" class="lb" data-caption=""><img src="images/img_1296.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1381.jpg" class="lb" data-caption=""><img src="images/img_1381.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1388.jpg" class="lb" data-caption=""><img src="images/img_1388.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0587-1.jpg" class="lb" data-caption=""><img src="images/img_0587-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0592.jpg" class="lb" data-caption=""><img src="images/img_0592.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0630.jpg" class="lb" data-caption=""><img src="images/img_0630.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0689.jpg" class="lb" data-caption=""><img src="images/img_0689.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1098.jpg" class="lb" data-caption=""><img src="images/img_1098.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8465-e1656914062970.jpg" class="lb" data-caption=""><img src="images/img_8465-e1656914062970.jpg" alt="" loading="lazy" /></a></figure>
+</div>
+
+<h2 id="route-guide">Route guide</h2>
+
+<h3 id="stage-1-canadian-border-to-grand-coulee-and-bridgeport-225-miles">Stage 1: Canadian border to Grand Coulee and Bridgeport, 225 miles</h3>
+
+<p>The route starts about 8 miles north of the town of Northport, at the US/Canada border station (open 9-5 daily). There are good camping options and limited resupply in Northport. Kettle Falls has nice nearby camping and amenities. The first 40 miles are on quiet paved roads, except for 4 miles on Hwy 395, that has a small shoulder. Public transportation options to Kettle Falls are limited, though there is an airporter from Spokane called the Gold Line Shuttle that has bike racks (call ahead). If you want to extend your trip to Canada, check out the BC Trail Bikepacking route which passes 5 miles north of the border at the town of Trail, BC (<a href="https://bikepacking.com/routes/bc-trail/">https://bikepacking.com/routes/bc-trail/</a>).</p>
+
+<p>South of Kettle Falls, the route climbs into the mountains on the eastern side of Lake Roosevelt then drops down to the Gifford Ferry to cross over to the Colville Reservation. The free ferry runs roughly every 30 min in the summer from 6:30 am – 9:45 pm. (<a href="https://www.colvilletribes.com/transit-inchelium-ferry">https://www.colvilletribes.com/transit-inchelium-ferry</a>). The route travels south along the eastern side of Lake Roosevelt and then heads west over two ranges to Grand Coulee. Day passes to the reservation are available online at <a href="https://www.cct-fnw.com/regulations-permits">https://www.cct-fnw.com/regulations-permits</a> (follow the link for fishing/hunting permits) and are $20. Camping is allowed at designated sites (permit available at above link). Resupply options are in Kettle Falls, Inchelium and Keller.</p>
+
+<p>Although you don’t see Grand Coulee Dam until Day 2 or 3, the dam shapes your experience of the route and the river: the dam backs up the Columbia River to form Lake Roosevelt and Banks Lake and it provides irrigation water to farms all the way south to Royal City. The Columbia is swimmable the entire route. If it’s hot, take every opportunity to swim and cool off.</p>
+
+<p>Bring a compact fishing rod on this ride to cast for bass, trout and perch at the many river access points.</p>
+
+<p>Continuing on, there is wild camping in the Big Bend Wildlife Area with broad views and classic shrub steppe habitat for the Sharp-tailed Grouse. This rarely visited public land was recently bought by Washington State and preserved for habitat wildlife viewing, birdwatching, hunting and fishing. Look for golden eagles and bears.</p>
+
+<p>Good food options are in Grand Coulee and Bridgeport. Bridgeport is the town next to the Chief Joseph Dam, also one of the larger dams on the river. It marks the end of the line for salmon migration up the Columbia – there is no fish ladder around it.</p>
+
+<div class="gallery">
+<figure><a href="images/img_1388.jpg" class="lb" data-caption=""><img src="images/img_1388.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1381.jpg" class="lb" data-caption=""><img src="images/img_1381.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1340.jpg" class="lb" data-caption=""><img src="images/img_1340.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1296.jpg" class="lb" data-caption=""><img src="images/img_1296.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1405.jpg" class="lb" data-caption=""><img src="images/img_1405.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1407.jpg" class="lb" data-caption=""><img src="images/img_1407.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1478.jpg" class="lb" data-caption=""><img src="images/img_1478.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1516.jpg" class="lb" data-caption=""><img src="images/img_1516.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1491.jpg" class="lb" data-caption=""><img src="images/img_1491.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1535.jpg" class="lb" data-caption=""><img src="images/img_1535.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_5424-e1656907719326.jpg" class="lb" data-caption=""><img src="images/img_5424-e1656907719326.jpg" alt="" loading="lazy" /></a></figure>
+</div>
+
+<h3 id="stage-2-bridgeport-to-royal-city-135-miles">Stage 2: Bridgeport to Royal City, 135 miles</h3>
+
+<p>There is very limited resupply until Quincy, 80 miles away, though you can detour off route 4 miles to Waterville. Water is available year-round in Douglas Creek (filter). A steep climb out of Bridgeport leads into farmland and sagebrush steppe for about 40 miles. This area can be quite windy, but usually mild early in the morning or evening. Resupply in Waterville if you need to, but plan on camping in Douglas Creek, a unique coulee with tall basalt cliffs on both sides.</p>
+
+<p>The route through Douglas Creek follows the Cross Washington Mountain Bike Route (<a href="http://crosswashington.weebly.com/">http://crosswashington.weebly.com/</a>) for several miles. Douglas Creek is an example of the coulees carved out of the eastern Washington landscape from repeated Missoula lake flooding 13000 years ago. With a perennial stream, it is an important riparian habitat for many species. Be mindful of rattlesnakes when near the creek. Further down the canyon, there are excellent swimming holes and small waterfalls.</p>
+
+<p>Coast down Palisades Road for a short stint on the highway, then climb up to Quincy for more tacos. Quincy is the location of several large data centers, powered by cheap hydro power from nearby dams. Near Quincy is the Ancient Lakes and Quincy Lakes wildlife areas. These have excellent single track options and camping. This section is a highlight and parallels the river for about 20 miles before connecting back with the irrigation ditches south of George. Note you’ll pass just below the Gorge amphitheater. Important: The water in Ancient Lakes is irrigation runoff so carry drinking water.</p>
+
+<p>Hotel, food truck, and resupply options are in George. The route makes use of irrigation ditch side roads through farmland, a ridge and passes through apple orchards into Royal City.</p>
+
+<p>The camping options are in Ancient Lakes or just beyond Royal City, and not much in between.</p>
+
+<div class="gallery">
+<figure><a href="images/img_0605.jpg" class="lb" data-caption=""><img src="images/img_0605.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0630.jpg" class="lb" data-caption=""><img src="images/img_0630.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0477.jpg" class="lb" data-caption=""><img src="images/img_0477.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0587.jpg" class="lb" data-caption=""><img src="images/img_0587.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0638-1.jpg" class="lb" data-caption=""><img src="images/img_0638-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_5462.jpg" class="lb" data-caption=""><img src="images/img_5462.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_2969-e1656907418944.jpg" class="lb" data-caption=""><img src="images/img_2969-e1656907418944.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0592.jpg" class="lb" data-caption=""><img src="images/img_0592.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0646.jpg" class="lb" data-caption=""><img src="images/img_0646.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_2944.jpg" class="lb" data-caption=""><img src="images/img_2944.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0567.jpg" class="lb" data-caption=""><img src="images/img_0567.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_2945.jpg" class="lb" data-caption=""><img src="images/img_2945.jpg" alt="" loading="lazy" /></a></figure>
+</div>
+
+<h3 id="stage-3-royal-city-to-tri-cities-80-miles">Stage 3: Royal City to Tri Cities, 80 miles</h3>
+
+<p>Descend out of apple orchard country into Crab Creek, climb up 1200’ over a ridge and drop into the White Bluffs of the Hanford Reach, then mostly coast into the Tri Cities, unless it’s windy. Good dispersed camping is just before Crab Creek and along the Columbia in the National Monument.</p>
+
+<p>Royal City has limited, but good restaurant and grocery stores. A few miles past, there is dispersed camping by Red Rock Lake, off route about a mile. At the bottom of the valley, connect to the Paloose to Cascades trail for about 8 miles on Lower Crab Creek Road (the rail bed has not been converted to a trail in this section). Climb over the ridge to the Hanford Reach, a 50 mile long free flowing stretch of the Columbia and very important salmon habitat. Across the river is the Hanford Nuclear Reservation site of the first full scale nuclear reactor, and where plutonium was made for the Manhattan project. The white bluffs are ancient river deposits that were elevated by plate tectonics, then carved out by the river and the Missoula floods. Ride through the Tri Cities along the Sacajawea heritage trail which ends at the Sacajawea State Park, a worthwhile stop. Just across the Snake river you can camp at Hood Park.</p>
+
+<p>The Tri Cities has all amenities and many inexpensive hotels. Pasco has an incredible variety of food options and a neat downtown.</p>
+
+<div class="gallery">
+<figure><a href="images/img_0708.jpg" class="lb" data-caption=""><img src="images/img_0708.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_5517.jpg" class="lb" data-caption=""><img src="images/img_5517.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0694.jpg" class="lb" data-caption=""><img src="images/img_0694.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_3002.jpg" class="lb" data-caption=""><img src="images/img_3002.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0689-1.jpg" class="lb" data-caption=""><img src="images/img_0689-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_0667.jpg" class="lb" data-caption=""><img src="images/img_0667.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8299.jpg" class="lb" data-caption=""><img src="images/img_8299.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8309.jpg" class="lb" data-caption=""><img src="images/img_8309.jpg" alt="" loading="lazy" /></a></figure>
+</div>
+
+<h3 id="stage-4-tri-cities-to-the-dalles-160-miles">Stage 4: Tri Cities to The Dalles, 160 miles</h3>
+
+<p>Due to private land and busy roads along the Columbia from the Tri Cities west, the route climbs into the Horse Heaven Hills which is a huge, irrigated farmland area that stretches 60 miles to the small, pleasant town of Bickleton. From there, climb into the Simcoe Mountains Wildlife Area, then drop into Goldendale and further to the Dalles. A worthwhile alternate option is to ride the Klickitat rail trail to the town of Lyle.</p>
+
+<p>The mountains on the east and west side of the Tri Cities created a narrow drain called the Wallula Gap which backed up a huge lake that took days to drain during the Missoula floods. Before it drained, silt fell out of the water creating the rich farmlands of the Yakima River valley.</p>
+
+<p>There are limited camping and water options from the Tri Cities to Bickleton though you can find dispersed camping on some of the public land sections. It will be a long day. Carry 5 liters of water, though there are several possibilities during business hours along the way and other farming operations you could get water at. This is a huge farmland area with several very long flat sections. Beware of headwinds coming from the west, and start very early. Appreciate the vast farmland, vineyards, wineries, circling hawks and look for Washington’s only wild antelope in this area. Start looking for bluebirds before arriving in the friendly town of Bickleton, bluebird capital of the world. The migration peaks from March-May and some hang around all summer. There are camping options in town if you call ahead to the Market street cafe. A spigot is on the west side of the cafe.</p>
+
+<p>Across the street, the Bluebird Cafe is open late. Just beyond town the Pioneer Rodeo and Picnic area offers camping but the bathrooms might be locked (they might open them if you call ahead to town). Carry water and climb into the cooler forested Simcoe Mountains before starting the long roller coaster descent towards the Dalles though Goldendale. The route officially ends at Taqueria Mi Pueblito on the west side of town, a great local spot. The Dalles has all amenities.</p>
+
+<p>A recommended alternate route to the Dalles is via the Klickitat River rail trail. Note that there are two access points and the Swale creek access point is closed in the summer because the canyon is considered a fire trap. Look further northwest for the alternate access at Klickitat town. The trail follows the west side of the beautiful river and has excellent camping and swimming options. Active native fishing platforms can be found near the south end.</p>
+
+<p>From the Dalles, there are side road options to head west towards Hood River, or connect just east of town to the Deschutes State Park and the Oregon Outback route (<a href="https://bikepacking.com/routes/oregon-outback/">https://bikepacking.com/routes/oregon-outback/</a>). Public transportation options are Greyhound, Columbia Area Transit (CAT) and Amtrak (on the north side of the Columbia at Wishram or Bingen). CAT has bike racks on their buses and might be the best option.</p>
+
+<div class="gallery">
+<figure><a href="images/img_1108.jpg" class="lb" data-caption=""><img src="images/img_1108.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1107-3.jpg" class="lb" data-caption=""><img src="images/img_1107-3.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1098-3.jpg" class="lb" data-caption=""><img src="images/img_1098-3.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8465-e1656914062970.jpg" class="lb" data-caption=""><img src="images/img_8465-e1656914062970.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8461-1.jpg" class="lb" data-caption=""><img src="images/img_8461-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1088-2.jpg" class="lb" data-caption=""><img src="images/img_1088-2.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_8449.jpg" class="lb" data-caption=""><img src="images/img_8449.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_4917-1.jpg" class="lb" data-caption=""><img src="images/img_4917-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1571-1.jpg" class="lb" data-caption=""><img src="images/img_1571-1.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1107-2.jpg" class="lb" data-caption=""><img src="images/img_1107-2.jpg" alt="" loading="lazy" /></a></figure>
+<figure><a href="images/img_1098-2.jpg" class="lb" data-caption=""><img src="images/img_1098-2.jpg" alt="" loading="lazy" /></a></figure>
+</div>
+
+</div>
+<section class="notes">
+<h2>Route notes</h2>
+<article class="note"><h3>Priorities</h3><p class="meta">July 4, 2022</p>
+<p>The more I work on this project the more respect I have for the designers of routes I’ve been on. I’m trying to have as much of this route on dirt as possible, but I’ve found it’s difficult when you want to roughly align to a direction. In this case, I want to roughly follow the Columbia. The closer you are to the river, the more things are paved. Another obstacle is private land. So my compromise is this: I strive for a dirt route. If I can’t accomplish that, then a quiet paved road is a pretty good alternate. The last option is a busy paved road.</p>
+</article>
+<article class="note"><h3>Reroute</h3><p class="meta">July 4, 2022</p>
+<p>After sharing the route with some folks, I decided to take a look at things in NE Washington a little closer to incorporate their feedback. The initial route stayed on the east side of the Columbia coming south, but after taking a closer look, crossing the Colville Reservation made more sense. So now, the route comes south from Kettle Falls, crosses at Gifford on the ferry and then heads to Grand Coulee. There is still some pavement I want to reduce in the last 15 miles towards Grand Coulee, but overall it’s more remote to cross the reservation (permits are available online – see the route guide).</p>
+
+<p>Another comment suggested it connect to the border. I’ve always wished for that, but hadn’t make it a priority. Dirt roads are few and far between up along the river but my friend who lives up near Lake Roosevelt recommended some mellow paved roads. I visited in late June and they were very nice, except for the 4 mile section of 395. Now the north end of the route basically connects directly to the BC Trail on 5 miles of a mellow road.</p>
+</article>
+</section>
+</main>
+<footer>© Pat Boyle · Originally published at <a href="https://columbiaramble.wordpress.com">columbiaramble.wordpress.com</a></footer>
+<script src="lightbox.js"></script>
+</body>
+</html>
